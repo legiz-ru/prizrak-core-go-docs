@@ -115,8 +115,13 @@ dns:
     - DOMAIN,www.baidu.com,real-ip
     - DOMAIN-SUFFIX,qq.com,real-ip
     - DOMAIN-SUFFIX,jd.com,fake-ip
+    - SRC-IP-CIDR,192.168.1.50/32,real-ip # 👻 the LAN client that asked
     - MATCH,fake-ip # fake-ip or real-ip
 ```
+
+### 👻 SRC-IP-CIDR in fake-ip-filter
+
+In rule mode Prizrak-Core also takes `SRC-IP-CIDR`: it matches the address of the client that sent the query to the [DNS listener](#listen), so chosen devices of the LAN get real IPs while the others keep fake ones. Queries the core makes itself (resolving proxies, DNS hijacked from TUN) have no client address and go on to the next rule. Other IP rules (`IP-CIDR`, `GEOIP`) are refused. mihomo does not have this ([MetaCubeX/mihomo#2894](https://github.com/MetaCubeX/mihomo/issues/2894)); it comes from [Medium1992/mihomo-proxy-ros](https://github.com/Medium1992/mihomo-proxy-ros).
 
 ## fake-ip-ttl
 

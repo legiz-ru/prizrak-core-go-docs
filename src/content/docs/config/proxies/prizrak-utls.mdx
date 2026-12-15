@@ -1,6 +1,6 @@
 ---
 title: "👻 uTLS: prizrak-utls"
-description: "The uTLS fork in Prizrak-Core: up-to-date Chrome 155, Firefox 160, Safari 26.3 fingerprints and what client-fingerprint means."
+description: "The uTLS fork in Prizrak-Core: up-to-date Chrome 155, Firefox 160, Safari 26.3, Edge 157 fingerprints and what client-fingerprint means."
 ---
 
 uTLS is the library that makes the TLS fingerprint (ClientHello) look like a real browser. It decides which browser a connection looks like for `client-fingerprint` and REALITY.
@@ -12,17 +12,19 @@ mihomo uses [metacubex/utls](https://github.com/metacubex/utls) v1.9.0-alpha.1 (
 3. **REALITY ML-DSA-65**: see [REALITY](/config/proxies/reality/).
 4. **Key shares after the first**: the keys of every classical key share are kept, so a server may select any of them (backport of [refraction-networking/utls#416](https://github.com/refraction-networking/utls/pull/416), as in [Jolymmiles/utls](https://github.com/Jolymmiles/utls)).
 5. **Firefox 160**: a fingerprint taken from a capture of the browser itself; see [Firefox 160](#firefox-160) below.
+6. **Edge 157 and the Chrome shuffle** (from [Medium1992/utls](https://github.com/Medium1992/utls)): `edge` is Chrome 155's hello without `trust_anchors`, checked against a capture of Edge 157.0.4341.60, instead of Edge 85's TLS 1.0 hello; Chrome's extensions are permuted uniformly among themselves, as BoringSSL does, with every swap drawn from `crypto/rand`.
 
 ## Which browser `client-fingerprint` means
 
-| `client-fingerprint` | mihomo v1.19.34 | Prizrak-Core |
+| `client-fingerprint` | mihomo v1.19.35 | Prizrak-Core |
 |----------------------|-----------------|--------------|
 | `chrome` | Chrome 133 | **Chrome 155**, 22 versions newer |
 | `firefox` | Firefox 148 | **Firefox 160**, 12 versions newer |
 | `safari` | Safari 26.3 | Safari 26.3 |
-| `ios`, `android`, `edge`, `360`, `qq` | unchanged | unchanged |
+| `edge` | Edge 85 | **Edge 157** |
+| `ios`, `android`, `360`, `qq` | unchanged | unchanged |
 
-`firefox` in mihomo is uTLS's own Firefox 148 parrot; in Prizrak-Core it is Firefox 160 as captured from the browser (see [below](#firefox-160)). In both cores `chrome`, `firefox` and `safari` carry the post-quantum `X25519MLKEM768` key exchange, as real browsers of these versions do (mihomo before v1.19.34: only `chrome`).
+`firefox` in mihomo is uTLS's own Firefox 148 parrot; in Prizrak-Core it is Firefox 160 as captured from the browser (see [below](#firefox-160)). In both cores `chrome`, `firefox` and `safari` (in Prizrak-Core also `edge`) carry the post-quantum `X25519MLKEM768` key exchange, as real browsers of these versions do (mihomo before v1.19.34: only `chrome`).
 
 :::note
 If a server does not understand the new fingerprints, pick an older one explicitly: `chrome120`, `firefox120` or `safari16`.
@@ -51,5 +53,5 @@ Over QUIC (hysteria2, VLESS over HTTP/3) `firefox` is Firefox 160's QUIC handsha
 - **`firefox` against servers that select P-256.** Firefox fingerprints send key shares for `X25519` and `P-256`, and uTLS kept the key of the first only: a server that selected P-256 failed the handshake with `tls: invalid server key share`. The key of every share is now kept (part 4 above). The ClientHello is unchanged.
 
 :::note
-`ios`, `android`, `edge`, `360` and `qq` send no `X25519MLKEM768`. Xray's REALITY servers turn them away; with REALITY pick `chrome`, `firefox`, `safari` or `randomized`. The [REALITY listener](/config/proxies/reality/#which-clients-the-listener-accepts) of Prizrak-Core accepts them unless it has `require-mlkem: true`.
+`ios`, `android`, `360` and `qq` send no `X25519MLKEM768`. Xray's REALITY servers turn them away; with REALITY pick `chrome`, `firefox`, `safari`, `edge` or `randomized`. The [REALITY listener](/config/proxies/reality/#which-clients-the-listener-accepts) of Prizrak-Core accepts them unless it has `require-mlkem: true`.
 :::

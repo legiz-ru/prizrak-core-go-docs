@@ -265,6 +265,10 @@ Available values: `true/false`.
 unified-delay: true
 ```
 
+:::note[👻 Prizrak-Core]
+The delay is the second HEAD's on the same connection. When that second HEAD gets no answer, mihomo counted the wait for it into the delay, up to the timeout (delays of about 5000 ms on a working node); Prizrak-Core keeps the first answer's delay. A manual test through the API (`/proxies/{name}/delay`) answers `504 Timeout` only when the test itself failed. From [Medium1992/mihomo-proxy-ros](https://github.com/Medium1992/mihomo-proxy-ros).
+:::
+
 ## TCP Concurrency
 
 Enable TCP concurrent connections, which will use all IP addresses resolved by DNS for connections, using the first successful connection.

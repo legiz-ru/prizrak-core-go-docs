@@ -39,7 +39,7 @@ proxies:
 
 По умолчанию листенер REALITY в Prizrak-Core принимает любой отпечаток и любую версию клиента, как [Jolymmiles/Xray-core](https://github.com/Jolymmiles/Xray-core):
 
-- **Отпечатки.** Client Hello, в котором `X25519MLKEM768` нет вовсе, проходит проверку по своему key share `X25519`: подключаются `ios`, `edge`, `android`, `360`, `qq`, старые отпечатки вроде `chrome120` и клиенты без гибридной группы. Hello, который предлагает `X25519MLKEM768`, подчиняется правилу апстрима ([XTLS/REALITY](https://github.com/XTLS/REALITY)): key share `X25519MLKEM768` один раз и перед необязательным `X25519`.
+- **Отпечатки.** Client Hello, в котором `X25519MLKEM768` нет вовсе, проходит проверку по своему key share `X25519`: подключаются `ios`, `android`, `360`, `qq`, старые отпечатки вроде `chrome120` и клиенты без гибридной группы. Hello, который предлагает `X25519MLKEM768`, подчиняется правилу апстрима ([XTLS/REALITY](https://github.com/XTLS/REALITY)): key share `X25519MLKEM768` один раз и перед необязательным `X25519`.
 - **Версии.** Нижней границы версии нет: подключаются обычные клиенты mihomo, которые сообщают версию REALITY 1.8.2. До v1.19.34-r1 включительно у `min-client-ver` по умолчанию было `26.3.27`, ниже задать было нельзя, и такие клиенты отклонялись.
 
 `require-mlkem: true` принимает только hello, которые проходят проверку через `X25519MLKEM768`, как апстримный Xray-core и как `requireMlkem` в Jolymmiles/Xray-core. `min-client-ver` и `max-client-ver`, если заданы, по-прежнему ограничивают версии. Эти параметры принимает любой листенер с `reality-config`: vless, vmess, trojan, socks, http, mixed.

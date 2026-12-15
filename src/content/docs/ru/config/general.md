@@ -267,6 +267,10 @@ lgbm-url: "https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/
 unified-delay: true
 ```
 
+:::note[👻 Prizrak-Core]
+Задержка берётся по второму HEAD на том же соединении. Если второй HEAD не получил ответа, mihomo засчитывал ожидание в задержку, вплоть до таймаута (около 5000 мс на рабочем узле); Prizrak-Core оставляет задержку первого ответа. Ручной замер через API (`/proxies/{name}/delay`) отвечает `504 Timeout`, только если сам замер не удался. Правка из [Medium1992/mihomo-proxy-ros](https://github.com/Medium1992/mihomo-proxy-ros).
+:::
+
 ## Параллельные TCP-соединения
 
 Включить одновременные TCP-соединения, которые будут использовать все IP-адреса, разрешенные DNS для соединений, используя первое успешное соединение.

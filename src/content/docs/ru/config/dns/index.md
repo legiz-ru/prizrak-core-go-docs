@@ -115,8 +115,13 @@ dns:
     - DOMAIN,www.baidu.com,real-ip
     - DOMAIN-SUFFIX,qq.com,real-ip
     - DOMAIN-SUFFIX,jd.com,fake-ip
+    - SRC-IP-CIDR,192.168.1.50/32,real-ip # 👻 клиент из LAN, задавший вопрос
     - MATCH,fake-ip # fake-ip or real-ip
 ```
+
+### 👻 SRC-IP-CIDR в fake-ip-filter
+
+В режиме `rule` Prizrak-Core принимает и `SRC-IP-CIDR`: правило сравнивает адрес клиента, отправившего запрос в [DNS-листенер](#listen). Так выбранные устройства локальной сети получают настоящие IP, а остальные — fake-ip. У запросов самого ядра (резолв прокси, DNS, перехваченный из TUN) адреса клиента нет, и они идут к следующему правилу. Другие IP-правила (`IP-CIDR`, `GEOIP`) не принимаются. В mihomo этого нет ([MetaCubeX/mihomo#2894](https://github.com/MetaCubeX/mihomo/issues/2894)); правка взята из [Medium1992/mihomo-proxy-ros](https://github.com/Medium1992/mihomo-proxy-ros).
 
 ## fake-ip-ttl
 

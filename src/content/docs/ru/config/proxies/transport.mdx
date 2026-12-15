@@ -179,6 +179,7 @@ proxies:
     # uplink-chunk-size: 0 # Применяется только когда uplink-data-placement не равно body
     # sc-max-each-post-bytes: 1000000
     # sc-min-posts-interval-ms: 30
+    # max-receive-buffer-per-stream: 0 # HTTP/2 stream receive window, bytes; 0 keeps the library default (4 MiB). h2 mode only
     # reuse-settings: # aka XMUX
     #   max-concurrency: "16-32"
     #   max-connections: "0"
@@ -192,6 +193,7 @@ proxies:
     #   host: xxx.com
     #   headers:
     #     X-Forwarded-For: ""
+    #   max-receive-buffer-per-stream: 8388608 # omitted: the value above; 0: the library default
     #   reuse-settings: # aka XMUX
     #     max-concurrency: "16-32"
     #     max-connections: "0"

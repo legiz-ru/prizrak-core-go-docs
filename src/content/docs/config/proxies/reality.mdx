@@ -39,7 +39,7 @@ proxies:
 
 By default a REALITY listener of Prizrak-Core accepts every client fingerprint and every client version, as [Jolymmiles/Xray-core](https://github.com/Jolymmiles/Xray-core) does:
 
-- **Fingerprints.** A Client Hello that offers no `X25519MLKEM768` at all authenticates with its `X25519` key share: `ios`, `edge`, `android`, `360`, `qq`, older fingerprints such as `chrome120`, and clients that leave the hybrid group out connect. A hello that offers `X25519MLKEM768` follows upstream's rule ([XTLS/REALITY](https://github.com/XTLS/REALITY)): its `X25519MLKEM768` key share once, before an optional `X25519` one.
+- **Fingerprints.** A Client Hello that offers no `X25519MLKEM768` at all authenticates with its `X25519` key share: `ios`, `android`, `360`, `qq`, older fingerprints such as `chrome120`, and clients that leave the hybrid group out connect. A hello that offers `X25519MLKEM768` follows upstream's rule ([XTLS/REALITY](https://github.com/XTLS/REALITY)): its `X25519MLKEM768` key share once, before an optional `X25519` one.
 - **Versions.** No version floor: plain mihomo clients, which report REALITY version 1.8.2, connect. Up to v1.19.34-r1 `min-client-ver` defaulted to `26.3.27` and could not be set lower, which turned them away.
 
 `require-mlkem: true` accepts only hellos that authenticate through `X25519MLKEM768`, as upstream Xray-core does and as `requireMlkem` of Jolymmiles/Xray-core. `min-client-ver` and `max-client-ver` still bound the versions when they are set. Every listener with `reality-config` takes these options: vless, vmess, trojan, socks, http, mixed.

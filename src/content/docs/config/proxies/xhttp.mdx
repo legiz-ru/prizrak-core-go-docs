@@ -34,6 +34,7 @@ xhttp-opts:
   - without it they are fixed windows.
 - `h2-flow-control: true` still works as a shorthand for `h2-flow.enabled: true`. When both are set, `h2-flow.enabled` wins.
 - Downloads through `download-settings` use the same `h2-flow` block.
+- mihomo v1.19.35 added `max-receive-buffer-per-stream`, a fixed stream receive window without a governor (see [transport](/config/proxies/transport/)). Both can be set: a window set in `h2-flow` wins over it.
 
 Works only in h2 mode; it has no effect for h3 and http/1.1.
 
